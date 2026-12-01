@@ -1,0 +1,57 @@
+diff --git a/p2p/base/connection.cc b/p2p/base/connection.cc
+--- a/p2p/base/connection.cc
++++ b/p2p/base/connection.cc
+@@ -22,6 +22,7 @@
+ 
+ #include "absl/algorithm/container.h"
+ #include "absl/functional/any_invocable.h"
++#include "absl/strings/match.h"
+ #include "absl/strings/string_view.h"
+ #include "api/candidate.h"
+ #include "api/environment/environment.h"
+@@ -1783,6 +1784,14 @@
+   }
+ 
+   for (const Candidate& candidate : port_->Candidates()) {
++    if (absl::EndsWith(candidate.address().hostname(), ".reflector")) {
++      Candidate testCandidate = candidate;
++      testCandidate.set_address(local_candidate_.address());
++      if (testCandidate == local_candidate_) {
++        return;
++      }
++    }
++
+     if (candidate.address() == addr->GetAddress()) {
+       if (local_candidate_ != candidate) {
+         RTC_LOG(LS_INFO) << ToString()
+diff --git a/p2p/base/p2p_transport_channel.cc b/p2p/base/p2p_transport_channel.cc
+--- a/p2p/base/p2p_transport_channel.cc
++++ b/p2p/base/p2p_transport_channel.cc
+@@ -28,6 +28,7 @@
+ #include "absl/algorithm/container.h"
+ #include "absl/functional/any_invocable.h"
+ #include "absl/memory/memory.h"
++#include "absl/strings/match.h"
+ #include "absl/strings/string_view.h"
+ #include "api/async_dns_resolver.h"
+ #include "api/candidate.h"
+@@ -1234,7 +1235,7 @@
+     }
+   }
+ 
+-  if (new_remote_candidate.address().IsUnresolvedIP()) {
++  if (new_remote_candidate.address().IsUnresolvedIP() && !absl::EndsWith(new_remote_candidate.address().hostname(), ".reflector")) {
+     // Don't do DNS lookups if the IceTransportPolicy is "none" or "relay".
+     bool sharing_host = ((allocator_->candidate_filter() & CF_HOST) != 0);
+     bool sharing_stun = ((allocator_->candidate_filter() & CF_REFLEXIVE) != 0);
+diff --git a/p2p/BUILD.gn b/p2p/BUILD.gn
+--- a/p2p/BUILD.gn
++++ b/p2p/BUILD.gn
+@@ -220,6 +220,7 @@
+     "//third_party/abseil-cpp/absl/algorithm:container",
+     "//third_party/abseil-cpp/absl/base:core_headers",
+     "//third_party/abseil-cpp/absl/functional:any_invocable",
++    "//third_party/abseil-cpp/absl/strings",
+     "//third_party/abseil-cpp/absl/strings:string_view",
+   ]
+ }

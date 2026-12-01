@@ -200,6 +200,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "windows_arm64": [
         "4k.patch",
@@ -215,6 +216,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "macos_arm64": [
         "add_deps.patch",
@@ -232,6 +234,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     # ios と ios_sdk の共通パッチを先に、ターゲット固有のパッチを後に並べる。
     # ios_sdk 専用パッチは末尾 (ios の一覧に無いもの) にまとめる。
@@ -259,6 +262,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ios_sdk": [
         "add_deps.patch",
@@ -285,6 +289,7 @@ PATCHES = {
         "ios_audio_pause_resume.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "android": [
         "add_deps.patch",
@@ -311,6 +316,7 @@ PATCHES = {
         "android_toi420_failure_handling.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "android_sdk": [
         "add_deps.patch",
@@ -337,6 +343,7 @@ PATCHES = {
         "android_toi420_failure_handling.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "raspberry-pi-os_armv8": [
         "add_deps.patch",
@@ -349,6 +356,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ubuntu-20.04_armv8": [
         "add_deps.patch",
@@ -361,6 +369,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ubuntu-22.04_armv8": [
         "add_deps.patch",
@@ -373,6 +382,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ubuntu-24.04_armv8": [
         "add_deps.patch",
@@ -385,6 +395,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ubuntu-26.04_armv8": [
         "add_deps.patch",
@@ -397,6 +408,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ubuntu-22.04_x86_64": [
         "add_deps.patch",
@@ -409,6 +421,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ubuntu-24.04_x86_64": [
         "add_deps.patch",
@@ -421,6 +434,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "ubuntu-26.04_x86_64": [
         "add_deps.patch",
@@ -433,6 +447,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
     ],
     "muslinux_x86_64": [
         "add_deps.patch",
@@ -445,6 +460,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
         "musl.patch",
     ],
     "muslinux_armv8": [
@@ -458,6 +474,7 @@ PATCHES = {
         "turn_tls_client_certificate.patch",
         "receive_channel_undemuxable_safety.patch",
         "dcsctp_t1_timer_backoff_cap.patch",
+        "reflector_candidates.patch",
         "musl.patch",
     ],
 }
