@@ -798,24 +798,25 @@ def collect_archive_objects(ar: str, archives: List[str], dest_dir: str) -> List
         names = [
             name for name in cmdcap([ar, "t", archive]).splitlines() if name.endswith(extensions)
         ]
-        # アーカイブのメンバーに重複が無い場合は一括で同じディレクトリに展開する
-        if len(set(names)) == len(names):
-            dest = tempfile.mkdtemp(dir=dest_dir)
-            with cd(dest):
-                cmd([ar, "x", archive])
-            for extension in extensions:
-                objects += find_files(dest, f"*{extension}")
-            continue
-        # アーカイブのメンバーに重複がある場合は個別に別ディレクトリに展開する。
+        totals = collections.Counter(names)
+        # 名前が重複しないメンバーは一括で同じディレクトリに展開する。
+        # ar x は同じ名前のメンバーを後のもので上書きするため、名前が重複する
+        # メンバーはここで展開したものを使わず、下で 1 つずつ展開する
+        dest = tempfile.mkdtemp(dir=dest_dir)
+        with cd(dest):
+            cmd([ar, "x", archive])
+        objects += [os.path.join(dest, name) for name in names if totals[name] == 1]
+        # 名前が重複するメンバーは個別に別ディレクトリに展開する。
         # ar xN で同じ名前のメンバーの何番目かを指定して 1 つずつ展開する
-        counts: Dict[str, int] = {}
+        counts: Dict[str, int] = collections.Counter()
         for name in names:
-            counts[name] = counts.get(name, 0) + 1
+            if totals[name] == 1:
+                continue
+            counts[name] += 1
             dest = tempfile.mkdtemp(dir=dest_dir)
             with cd(dest):
                 cmd([ar, "xN", str(counts[name]), archive, name])
-            for extension in extensions:
-                objects += find_files(dest, f"*{extension}")
+            objects.append(os.path.join(dest, name))
     return objects
 
 
@@ -839,8 +840,9 @@ def append_objects(ar: str, output: str, objects: List[str]) -> None:
     # あるため、この一度の追加の中での重複も調べる
     if len(objects) == 0:
         return
-    # 既にあるメンバーと、この後追加するメンバーの名前を別々に持つ
-    existing = set(cmdcap([ar, "t", output]).splitlines())
+    # 既にあるメンバーと、この後追加するメンバーの名前を別々に持つ。
+    # アーカイブがまだ無い場合は ar -rc が新しく作る
+    existing = set(cmdcap([ar, "t", output]).splitlines()) if os.path.exists(output) else set()
     used = set(existing)
     # 追加する予定のメンバーを、元の名前ごとに中身を比べるために持つ
     added: Dict[str, List[str]] = collections.defaultdict(list)
@@ -865,8 +867,10 @@ def append_objects(ar: str, output: str, objects: List[str]) -> None:
             added[original_name].append(obj)
             used.add(name)
             paths.append(obj)
-        if len(paths) > 0:
-            cmd([ar, "-rc", output, *paths])
+        # 数千のオブジェクトを 1 回で渡すとコマンドラインの長さの上限 (macOS の ARG_MAX) を
+        # 越えるため、分けて追加する。メンバーの名前は重複しないので、分けても置き換えは起きない
+        for start in range(0, len(paths), 500):
+            cmd([ar, "-rc", output, *paths[start : start + 500]])
 
 
 def find_llvm_tool(webrtc_src_dir: str, name: str) -> str:
@@ -998,13 +1002,21 @@ def merge_rust_objects(
             objects += link_objects
     if len(archives) == 0:
         raise Exception(f"archive targets are not found for {target}")
-    # 先頭の静的ライブラリ (一覧の先頭に置いた GN の完全な静的ライブラリ) を土台にして、
-    # 残りの中身とオブジェクト、Rust の実装を足す
+    # 先頭の静的ライブラリ (一覧の先頭に置いた GN の完全な静的ライブラリ) の中身を先頭に、
+    # 残りの中身とオブジェクト、Rust の実装を並べて新しいアーカイブを作る。
+    # GN の完全な静的ライブラリはディレクトリの違う同じ名前のオブジェクト (thread.o など) を
+    # そのままの名前で持つ。dsymutil はアーカイブのメンバーを名前とタイムスタンプで探すため、
+    # 名前が重複したメンバーのデバッグ情報を dSYM に入れられない。append_objects が
+    # 衝突した名前を別名にするので、土台もそのまま使わずに中身を展開して足し直す。
+    # 展開には全てのプラットフォームで llvm-ar を使う。名前が重複するメンバーを
+    # ar xN で取り出すため、N の修飾子を持つ同じツールで揃える
     logging.info(f"create {output} with {len(rlibs)} rlibs and {len(archives)} archives")
-    shutil.copyfile(archives[0], output)
+    extract_ar = find_llvm_tool(webrtc_src_dir, "llvm-ar")
+    if os.path.exists(output):
+        os.remove(output)
     with tempfile.TemporaryDirectory() as tmp_dir:
-        extracted = collect_archive_objects(ar, archives[1:], tmp_dir)
-        rust_objects = collect_archive_objects(ar, rlibs, tmp_dir)
+        extracted = collect_archive_objects(extract_ar, archives, tmp_dir)
+        rust_objects = collect_archive_objects(extract_ar, rlibs, tmp_dir)
         rename_rust_symbols(find_llvm_tool(webrtc_src_dir, "llvm-objcopy"), rust_objects, macho)
         append_objects(ar, output, [*extracted, *objects, *rust_objects])
 
