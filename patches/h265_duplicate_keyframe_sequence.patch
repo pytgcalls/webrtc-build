@@ -1,0 +1,16 @@
+diff --git a/modules/video_coding/h26x_packet_buffer.cc b/modules/video_coding/h26x_packet_buffer.cc
+--- a/modules/video_coding/h26x_packet_buffer.cc
++++ b/modules/video_coding/h26x_packet_buffer.cc
+@@ -176,7 +176,11 @@ H26xPacketBuffer::InsertResult H26xPacketBuffer::FindFrames(
+   int64_t* last_continuous_unwrapped_seq_num =
+       GetContinuousSequence(last_continuous_in_sequence_, unwrapped_seq_num);
+   if (last_continuous_unwrapped_seq_num == nullptr) {
+-    if (!BeginningOfStream(*packet)) {
++    if (!BeginningOfStream(*packet) ||
++        absl::c_any_of(last_continuous_in_sequence_,
++                       [unwrapped_seq_num](int64_t last_continuous) {
++                         return last_continuous >= unwrapped_seq_num;
++                       })) {
+       return result;
+     }
+ 

@@ -202,6 +202,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "windows_arm64": [
         "4k.patch",
@@ -219,6 +220,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "macos_arm64": [
         "add_deps.patch",
@@ -238,6 +240,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     # ios と ios_sdk の共通パッチを先に、ターゲット固有のパッチを後に並べる。
     # ios_sdk 専用パッチは末尾 (ios の一覧に無いもの) にまとめる。
@@ -267,6 +270,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ios_sdk": [
         "add_deps.patch",
@@ -295,6 +299,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "android": [
         "add_deps.patch",
@@ -323,6 +328,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "android_sdk": [
         "add_deps.patch",
@@ -351,6 +357,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "raspberry-pi-os_armv8": [
         "add_deps.patch",
@@ -365,6 +372,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ubuntu-20.04_armv8": [
         "add_deps.patch",
@@ -379,6 +387,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ubuntu-22.04_armv8": [
         "add_deps.patch",
@@ -393,6 +402,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ubuntu-24.04_armv8": [
         "add_deps.patch",
@@ -407,6 +417,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ubuntu-26.04_armv8": [
         "add_deps.patch",
@@ -421,6 +432,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ubuntu-22.04_x86_64": [
         "add_deps.patch",
@@ -435,6 +447,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ubuntu-24.04_x86_64": [
         "add_deps.patch",
@@ -449,6 +462,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "ubuntu-26.04_x86_64": [
         "add_deps.patch",
@@ -463,6 +477,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
     ],
     "muslinux_x86_64": [
         "add_deps.patch",
@@ -477,6 +492,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
         "musl.patch",
     ],
     "muslinux_armv8": [
@@ -492,6 +508,7 @@ PATCHES = {
         "dcsctp_t1_timer_backoff_cap.patch",
         "reflector_candidates.patch",
         "h265_no_aggregation_packets.patch",
+        "h265_duplicate_keyframe_sequence.patch",
         "musl.patch",
     ],
 }
